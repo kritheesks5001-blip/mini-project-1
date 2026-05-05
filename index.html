@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Time Mastery - Smart Scheduler</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar: Calendar & Motivation -->
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <h1>Time Mastery</h1>
+                <p>Smart Scheduler for Excellence</p>
+            </header>
+
+            <section class="calendar-section card">
+                <div class="calendar-header">
+                    <button id="prevMonth">&lt;</button>
+                    <h2 id="monthDisplay">Month Year</h2>
+                    <button id="nextMonth">&gt;</button>
+                </div>
+                <div class="calendar-weekdays">
+                    <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+                </div>
+                <div id="calendarDays" class="calendar-days"></div>
+            </section>
+
+            <section class="stats-card card">
+                <h3>Daily Progress</h3>
+                <div class="canvas-container">
+                    <canvas id="statsChart" width="150" height="150"></canvas>
+                </div>
+                <div class="stats-legend">
+                    <div class="stat-item">
+                        <span class="dot pending"></span>
+                        <span>Pending: <b id="countPending">0</b></span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="dot completed"></span>
+                        <span>Done: <b id="countCompleted">0</b></span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="motivation-quote card">
+                <p id="quoteText">"Believe in yourself and all that you are."</p>
+            </div>
+        </aside>
+
+        <!-- Main Content: Task Management & Time Blocking -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="date-context">
+                    <h2 id="selectedDateTitle">Today</h2>
+                    <p id="selectedDateSubtitle">Manage your schedule for this day</p>
+                </div>
+                <div class="task-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+            </header>
+
+            <!-- Task Input -->
+            <section class="input-section card">
+                <form id="todoForm">
+                    <div class="form-row">
+                        <input type="text" id="taskInput" placeholder="What needs to be done?" required>
+                        <input type="time" id="taskTime" required>
+                        <button type="submit" class="btn-primary">Add Task</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Analytics Dashboard -->
+            <section class="analytics-section">
+                <div class="section-title">
+                    <h3>Insights & Analytics</h3>
+                </div>
+                <div class="analytics-grid">
+                    <!-- Weekly Bar Chart -->
+                    <div class="chart-card card">
+                        <div class="chart-header">
+                            <h4>Weekly Activity</h4>
+                            <p>Tasks completed last 7 days</p>
+                        </div>
+                        <div class="canvas-wrapper">
+                            <canvas id="weeklyChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Monthly Progress -->
+                    <div class="chart-card card">
+                        <div class="chart-header">
+                            <h4>Monthly Goal</h4>
+                            <p id="monthLabel">September Progress</p>
+                        </div>
+                        <div class="monthly-stats">
+                            <div class="canvas-wrapper-small">
+                                <canvas id="monthlyChart" width="150" height="150"></canvas>
+                            </div>
+                            <div class="monthly-info">
+                                <div class="info-item">
+                                    <span class="label">Total Tasks</span>
+                                    <span class="value" id="monthTotal">0</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="label">Completion Rate</span>
+                                    <span class="value" id="monthRate">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Time Blocking View -->
+            <section class="schedule-section">
+                <div class="section-title">
+                    <h3>Time Blocking</h3>
+                </div>
+                <div id="timeBlockList" class="time-block-list">
+                    <!-- Dynamic slots 05:00 to 23:00 -->
+                </div>
+            </section>
+
+            <!-- Task List View -->
+            <section class="task-list-section">
+                <div id="taskList" class="task-list">
+                    <!-- Tasks injected here -->
+                </div>
+                <div id="emptyState" class="empty-state">
+                    <img src="https://illustrations.popsy.co/slate/studying.svg" alt="Studying" class="empty-img">
+                    <p>No tasks scheduled for this date. Take a rest or plan ahead!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
